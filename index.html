@@ -67,8 +67,10 @@ footer button:active,#action button:active{background:#e8ff9b;color:black;transf
 #msg{top:14%;font-size:13px}
 #prefs,#shop,#atlas{background:linear-gradient(120deg,#101e32fa,#09101afc);border-color:#a6dff64d}
 @media(orientation:portrait){#meter{right:3%;top:22%}#action{bottom:17%}#msg{top:31%}#tools button{padding:7px}footer button,#g,#b{width:15vw;border-radius:14px}#b{font-size:11px!important}#mini{width:30vw}#info{margin-top:5px}#tools{top:2%}}
+#guidance{position:fixed;top:24%;left:2%;direction:rtl;background:#102338ed;padding:9px 14px;border-radius:12px;color:#dcff66}
+#finish{position:fixed;top:30%;left:50%;transform:translateX(-50%);z-index:9;text-align:center;direction:rtl;background:#101d31fa}
 </style>
-<body><div id="hud"><canvas id="mini" width="360" height="270" onclick="openUI(1)"></canvas><div id="info" class="panel">آزادی • نقشه را لمس کن</div>
+<body><div id="hud"><div id="guidance" hidden></div><div id="finish" class="panel" hidden><h3>نتیجه مسابقه</h3><p id="resultText"></p><button onclick="$('finish').hidden=true;race()">مسابقه دوباره</button> <button onclick="$('finish').hidden=true">ادامه رانندگی</button></div><canvas id="mini" width="360" height="270" onclick="openUI(1)"></canvas><div id="info" class="panel">آزادی • نقشه را لمس کن</div>
 <div id="tools"><button id="free" onclick="reset()">↻ آزادسازی</button> <button class="a" onclick="openUI(2)">گاراژ</button> <button id="view">دوربین ۱</button> <button onclick="keys={};steer=turn=0;$('prefs').hidden=!$('prefs').hidden">تنظیمات</button></div>
 <canvas id="dash" width="1000" height="500" hidden></canvas>
 <div id="msg"></div>
@@ -482,7 +484,15 @@ while(todo.length){todo.sort((a,b)=>b.cost-a.cost);let a=todo.pop();for(let b of
 let n=[goal.a,goal.b].sort((a,b)=>a.cost+dist(a,goal)-b.cost-dist(b,goal))[0];route=[goal];while(n){route.unshift(n);n=n.prev}route.unshift(p)
 }
 function draw(e){
-navigate();let k=e.getContext('2d'),f=e.width/1500;k.setTransform(f,0,0,f,790*f,562.5*f);k.fillStyle='#0a1525';k.fillRect(-790,-562.5,1500,1125)
+navigate();
+ let guide=$('guidance');guide.hidden=!goal
+ if(goal&&route.length>1){
+ let next=route[1],distance=dist({x:X,z:Z},next)
+ if(distance<18&&route.length>2)next=route[2]
+ let heading=Math.atan2(next.x-X,Z-next.z),delta=wrap(heading-A)
+ guide.textContent=(abs(delta)>2.35?'دور بزن':delta>.43?'راست بپیچ':delta<-.43?'چپ بپیچ':'مستقیم برو')+' • '+Math.round(dist({x:X,z:Z},next))+' متر'
+ }
+ let k=e.getContext('2d'),f=e.width/1500;k.setTransform(f,0,0,f,790*f,562.5*f);k.fillStyle='#0a1525';k.fillRect(-790,-562.5,1500,1125)
 if(e===$('mini')){let f=e.width/680;k.setTransform(f,0,0,f,e.width/2-X*f,e.height/2-Z*f)}
 for(let o of traffic)if(o.visible)line([o.position,o.position],'#f4fcff',10)
 ;k.lineCap='round'
@@ -493,7 +503,7 @@ k.font=e===$('mini')?'bold 36px Arial':'bold 39px Arial';k.textAlign='center';k.
 k.translate(X,Z);k.rotate(A);k.fillStyle='#d9ff4f';k.strokeStyle='#101a2b';k.lineWidth=5;k.beginPath();k.moveTo(0,-36);k.lineTo(26,26);k.lineTo(0,16);k.lineTo(-26,26);k.closePath();k.fill();k.stroke()
 }
 $('big').onclick=e=>{let r=e.target.getBoundingClientRect();goal=snap((e.clientX-r.left)*1500/r.width-790,(e.clientY-r.top)*1125/r.height-562.5);closeUI()}
-function race(){closeUI();rank=4;notifyTime=0;raceTime=heat=0;X=350;Z=0;A=camHeading=turn=slip=V=timer=blocked=reverseHold=0;goal=null;lap=1}
+function race(){$('finish').hidden=true;closeUI();rank=4;notifyTime=0;raceTime=heat=0;X=350;Z=0;A=camHeading=turn=slip=V=timer=blocked=reverseHold=0;goal=null;lap=1}
 for(let id of ['l','r','b','g','drift','h']){let e=$(id);e.onpointerdown=t=>{e.setPointerCapture(t.pointerId);keys[id]=1};e.onlostpointercapture=e.onpointercancel=e.onpointerup=()=>keys[id]=0}
 onblur=()=>{keys={};steer=0;heldWheel=null;turn=slip=0}
 onkeydown=onkeyup=e=>{let id={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'g',ArrowDown:'b',a:'l',d:'r',w:'g',s:'b',' ':'drift',h:'h'}[e.key];if(id)keys[id]=+(e.type==='keydown');if(e.key==='Escape')closeUI()}
@@ -572,7 +582,7 @@ function drift(dt){
  for(let m of smoke)if(m.visible){let l=m.userData.life-=dt*1.15;m.position.y+=dt;m.scale.setScalar(3-2.2*l);m.material.opacity=max(0,l*.58);m.visible=l>0}
 }
 function hit(speed){if(sim<immune)return;immune=sim+.85;damage=min(100,damage+max(2,Math.round(speed*.45)));note(damage>=100?'برای تعمیر وارد گاراژ شو':'برخورد • آسیب '+damage+'٪')
- car.children.forEach(m=>{if(m.isMesh&&m.position.z<-.6)m.position.z+=.04})
+ car.children.forEach(m=>{if(m.isMesh&&m.position.z<-.6){m.position.z+=.04;if(!m.userData.originalColor)m.userData.originalColor=m.material.color.getHex();m.material.color.multiplyScalar(.94)}})
 }
 function npc(c,type='city'){
  let o=new T.Group();S.add(o)
@@ -653,7 +663,13 @@ function assembly(){
  for(let i=0;i<4;i++)piece(0,.94,(bike?0:-1)+i*.16-.24,bike?.32:.6,.07,.07,0xdfdfdf,1)
  piece(bike?0:.58,.63,bike?.64:-1,.35,.34,.48,fields[2].selectedIndex?0x31cbb2:0x151f26,2)
  piece(bike?0:.58,.82,bike?.64:-1,.36,.065,.49,0xe42623,2)
- car.children.forEach(m=>{m.visible=stage===4||(stage===3&&(m.geometry?.type==='CylinderGeometry'||m.userData.spin!==undefined))})
+ if(stage===3){
+ for(let side of [-1,1])for(let end of [-1,1].slice(bike?1:0)){
+ let m=mesh(new T.CylinderGeometry(.36,.36,.25,24),0x171b23,side*(bike?0:.91),.4,end*(bike?.78:1.4),garage)
+ m.rotation.z=PI/2;parts.push(m)
+ }
+ }
+ car.children.forEach(m=>{m.visible=stage===4})
  $('mount').textContent=['نصب موتور','نصب باتری','نصب چرخ‌ها','نصب بدنه','مونتاژ از ابتدا'][stage]
  $('go').disabled=stage!==4
 }
@@ -662,7 +678,14 @@ $('repair').onclick=()=>{damage=0;model(values());assembly();$('repair').textCon
 let dash=$('dash'),ctx=dash.getContext('2d')
 function cabin(){
  $('meter').hidden=mode===4;dash.hidden=mode!==4||ui!==0;if(dash.hidden)return
- let k=ctx;k.clearRect(0,0,1000,500);k.fillStyle='#101824';k.beginPath();k.moveTo(0,300);k.quadraticCurveTo(500,245,1000,300);k.lineTo(1000,500);k.lineTo(0,500);k.fill()
+ let k=ctx;k.clearRect(0,0,1000,500);
+ if(cfg[0]>=4){
+ k.strokeStyle='#253448';k.lineWidth=28;k.beginPath();k.moveTo(230,500);k.lineTo(420,354);k.lineTo(580,354);k.lineTo(770,500);k.stroke();
+ k.fillStyle='#132031';k.fillRect(400,332,200,75);k.fillStyle='#54ffce';k.font='italic bold 40px Arial';k.textAlign='center';k.fillText(Math.round(abs(V*3.6)),500,380);
+ for(let x of [230,770]){k.fillStyle='#080e17';k.fillRect(x-48,445,96,55);k.fillStyle='#668091';k.fillRect(x-22,455,44,12)}
+ return
+ }
+ k.fillStyle='#101824';k.beginPath();k.moveTo(0,300);k.quadraticCurveTo(500,245,1000,300);k.lineTo(1000,500);k.lineTo(0,500);k.fill()
  k.fillStyle='#040d16';k.fillRect(322,302,356,146);k.textAlign='center';k.fillStyle='#55ffe0';k.font='italic bold 42px Arial';k.fillText(Math.round(abs(V*3.6)),500,370);k.font='14px Arial';k.fillText('KM/H     •     GT',500,394)
  for(let j=0;j<30;j++){k.fillStyle=j<abs(V)*.36?'#40ffd7':'#394859';k.fillRect(351+10*j,311,7,8)}
 
@@ -679,9 +702,9 @@ function services(dt){
 let last=0,stamp=-100,turn=0
 function frame(t){
 let dt=min(.085,(t-last)/1000);last=t
-if(!ui&&$('prefs').hidden){
+if(!ui&&$('prefs').hidden&&$('finish').hidden){
 drift(dt);advance(dt)
-if(lap){timer+=dt;if(abs(hypot(X-500,Z)-150)>12)lap=0;else if(dist({x:X,z:Z},ring[lap*20%80])<14&&++lap>4){best=best?min(best,timer):timer;note("پایان مسابقه • رتبه "+rank+" از ۴ • "+timer.toFixed(1)+" ثانیه");timer=0;lap=0}}
+if(lap){timer+=dt;if(abs(hypot(X-500,Z)-150)>12)lap=0;else if(dist({x:X,z:Z},ring[lap*20%80])<14&&++lap>4){best=best?min(best,timer):timer;try{localStorage.bestGT=best}catch{}$('resultText').textContent='رتبه '+rank+' از ۴ • زمان '+timer.toFixed(1)+' ثانیه • رکورد '+best.toFixed(1);$('finish').hidden=false;keys={};note("پایان مسابقه • رتبه "+rank+" از ۴ • "+timer.toFixed(1)+" ثانیه");timer=0;lap=0}}
 $('speed').textContent=(V<0?'R ':'')+Math.round(abs(V*3.6)).toString().padStart(3,'0');$('bar').style.width=abs(V)*1.2+'%'
 if(t-stamp>100){stamp=t;draw($('mini'));$('info').textContent=goal?'مقصد • '+Math.round(route.reduce((d,n,i)=>d+(i?dist(n,route[i-1]):0),0))+' متر':lap?'زمان '+timer.toFixed(1)+(best?' • رکورد '+best.toFixed(1):''):X<-315?'منطقهٔ میلاد':X>325?'پیست • شروع از نقشه':['انقلاب','ولیعصر','آزادی','تهرانپارس','شرق'][min(4,max(0,Math.round(X/150)+2))]+' • تهران'}
 }
