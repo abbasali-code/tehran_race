@@ -624,7 +624,7 @@ let dt=min(.085,(t-last)/1000);last=t
 if(!ui&&$('prefs').hidden&&$('finish').hidden){
 drift(dt);advance(dt)
 if(lap){timer+=dt;if(abs(hypot(X-500,Z)-150)>12)lap=0;else if(dist({x:X,z:Z},ring[lap*20%80])<14&&++lap>4){best=best?min(best,timer):timer;try{localStorage.bestGT=best}catch{}$('resultText').textContent='رتبه '+rank+' از ۴ • زمان '+timer.toFixed(1)+' ثانیه • رکورد '+best.toFixed(1);$('finish').hidden=false;keys={};note("پایان مسابقه • رتبه "+rank+" از ۴ • "+timer.toFixed(1)+" ثانیه");timer=0;lap=0}}
-$('speed').textContent=(V<0?'R ':'')+Math.round(abs(V*3.6)).toString().padStart(3,'0');$('bar').style.width=abs(V)*1.2+'%'
+$('gear').textContent=V<0?'R':'D';$('speed').textContent=Math.round(abs(V*3.6)).toString().padStart(3,'0');$('bar').style.width=abs(V)*1.2+'%'
 if(t-stamp>100){stamp=t;draw($('mini'));$('info').textContent=goal?'مقصد • '+Math.round(route.reduce((d,n,i)=>d+(i?dist(n,route[i-1]):0),0))+' متر':lap?'زمان '+timer.toFixed(1)+(best?' • رکورد '+best.toFixed(1):''):X<-315?'منطقهٔ میلاد':X>325?'پیست • شروع از نقشه':['انقلاب','ولیعصر','آزادی','تهرانپارس','شرق'][min(4,max(0,Math.round(X/150)+2))]+' • تهران'}
 }
 car.position.set(X,0,Z);car.rotation.y=-A;car.visible=(mode!==2&&mode!==4)||ui===2;services(dt)
