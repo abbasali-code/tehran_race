@@ -3,7 +3,7 @@ const T=THREE,$=s=>document.getElementById(s),{sin,cos,PI,hypot,abs,min,max}=Mat
 R.domElement.id='world';document.body.append(R.domElement)
 let high=true,ui=0,mode=0,X=2.55,Z=128,A=0,V=6,goal=null,route=[],keys={},lap=0,timer=0,best=0;
 let quality=1
-const touchDevice=(navigator.maxTouchPoints||0)>0||('ontouchstart' in window)||matchMedia('(pointer:coarse)').matches;
+const touchDevice=(navigator.maxTouchPoints||0)>0||matchMedia('(pointer:coarse)').matches;
 const desktopMode=matchMedia('(min-width:600px) and (min-height:650px)').matches;
 let desktopHudActive=!desktopMode;
 if(desktopMode){
