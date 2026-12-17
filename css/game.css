@@ -199,3 +199,126 @@ footer .hud-control-block{display:flex;flex-direction:column;gap:7px;pointer-eve
     height:56px!important;
   }
 }
+
+/* ===== RAHGZR GT • desktop welcome + independent layouts ===== */
+/* Shared welcome overlay defaults to hidden; only fine-pointer desktops show it. */
+#desktop-welcome{display:none}
+@media (hover:hover) and (pointer:fine) and (min-width:700px){
+  #desktop-welcome{
+    position:fixed;inset:0;z-index:30;display:grid;place-items:center;
+    padding:28px;background:linear-gradient(125deg,rgba(3,10,20,.78),rgba(8,20,34,.88));
+    backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+    opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s ease;
+  }
+  .welcome-glow{
+    position:absolute;width:min(62vw,700px);height:min(62vw,700px);border-radius:50%;
+    background:radial-gradient(circle,rgba(217,255,79,.10),transparent 68%);
+    pointer-events:none;
+  }
+  .welcome-card{
+    position:relative;width:min(570px,92vw);padding:30px 34px 25px;
+    border:1px solid rgba(224,241,255,.17);border-radius:25px;
+    background:linear-gradient(150deg,rgba(17,35,55,.97),rgba(5,14,27,.97));
+    box-shadow:0 28px 90px rgba(0,0,0,.47),inset 0 1px rgba(255,255,255,.07);
+    direction:rtl;text-align:right;
+  }
+  .welcome-brand{display:flex;align-items:center;gap:9px;color:#f4f7fb;font:800 13px Arial,sans-serif;letter-spacing:1.5px}
+  .welcome-brand b{color:var(--accent)}
+  .welcome-brand i{margin-right:auto;color:#8296aa;font:700 8px Arial,sans-serif;letter-spacing:2px}
+  .welcome-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--accent);color:#18220d;font:900 19px Arial,sans-serif}
+  .welcome-kicker{margin:27px 0 7px;color:var(--accent);font:800 9px Arial,sans-serif;letter-spacing:2.5px;direction:ltr;text-align:right}
+  .welcome-card h1{margin:0;color:#f7f9fc;font:800 clamp(25px,3vw,34px) 'Peyda',Tahoma,sans-serif}
+  .welcome-copy{margin:9px 0 22px;color:#aab9c9;font:400 13px/1.9 'Peyda',Tahoma,sans-serif}
+  .desktop-key-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 22px}
+  .key-guide-item{min-height:75px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;
+    border:1px solid rgba(227,242,255,.11);border-radius:13px;background:rgba(255,255,255,.035);
+    color:#c8d4e0;font:700 10px 'Peyda',Tahoma,sans-serif}
+  .key-pair{display:flex;align-items:center;gap:5px}
+  .key-guide-item kbd{min-width:27px;height:27px;padding:0 6px;display:grid;place-items:center;border-radius:7px;
+    border:1px solid rgba(255,255,255,.15);border-bottom-width:3px;background:#1a2a3d;color:#f4f8fc;
+    font:800 11px Arial,sans-serif}
+  #activate-desktop-hud{width:100%;height:49px;display:flex;align-items:center;justify-content:center;gap:15px;
+    border:0;border-radius:13px;background:linear-gradient(110deg,#e1ff72,#a9d943);color:#17220b;
+    font:800 14px 'Peyda',Tahoma,sans-serif;box-shadow:0 9px 25px rgba(190,230,73,.18);cursor:pointer}
+  #activate-desktop-hud span{font:800 20px Arial,sans-serif;transition:transform .2s ease}
+  #activate-desktop-hud:hover span{transform:translateX(-4px)}
+  .welcome-footnote{margin:13px 0 0;text-align:center;color:#8395a8;font:400 10px/1.8 'Peyda',Tahoma,sans-serif}
+  body.desktop-mode #navigation-card,
+  body.desktop-mode #tools,
+  body.desktop-mode #meter,
+  body.desktop-mode #action,
+  body.desktop-mode #msg,
+  body.desktop-mode #guidance,
+  body.desktop-mode #finish{visibility:hidden;opacity:0;transition:opacity .32s ease,visibility .32s ease}
+  body.desktop-mode #desktop-welcome{display:grid}
+  body.desktop-hud-ready #desktop-welcome{opacity:0;visibility:hidden;pointer-events:none}
+  body.desktop-hud-ready #navigation-card,
+  body.desktop-hud-ready #tools,
+  body.desktop-hud-ready #meter,
+  body.desktop-hud-ready #action,
+  body.desktop-hud-ready #msg,
+  body.desktop-hud-ready #guidance,
+  body.desktop-hud-ready #finish{visibility:visible;opacity:1}
+  body.desktop-mode footer .steering-controls,
+  body.desktop-mode footer .pedal-controls{display:none!important}
+  body.desktop-mode footer{pointer-events:none}
+  body.desktop-mode #meter.hud-card{
+    position:fixed;left:50%;right:auto;top:auto;bottom:2.5vh;transform:translateX(-50%);
+    width:220px;padding:11px 16px;border-radius:17px
+  }
+  body.desktop-mode #speed{font-size:52px}
+  body.desktop-mode #action{right:2vw;bottom:3vh}
+  body.desktop-mode #navigation-card{top:2.5vh;left:2vw;width:260px}
+  body.desktop-mode #tools{top:2.5vh;right:2vw;max-width:55vw}
+  body.desktop-mode #msg{top:13vh}
+  body.desktop-mode #guidance{top:24vh;left:2vw}
+}
+/* Coarse-pointer devices use their own touch layout. No desktop intro or desktop sizing leaks here. */
+@media (hover:none) and (pointer:coarse){
+  #desktop-welcome{display:none!important}
+  footer{
+    position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));
+    display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
+  }
+  footer .steering-controls,footer .pedal-controls{display:flex}
+  .steering-controls{flex:0 0 auto}
+  .pedal-controls{flex:0 0 auto;margin-left:auto}
+  .steering-buttons{display:flex;gap:7px}
+  .steering-buttons button{
+    width:clamp(48px,10vw,66px);height:clamp(48px,10vw,66px);
+    border-radius:14px;font-size:21px;
+  }
+  .pedal-buttons{display:flex;flex-wrap:nowrap;gap:6px;align-items:flex-end}
+  .pedal-buttons button{
+    flex:0 0 clamp(50px,10.5vw,68px);width:clamp(50px,10.5vw,68px);
+    height:clamp(50px,10.5vw,68px);padding:4px 3px;border-radius:13px;
+    gap:4px;font-size:11px;
+  }
+  .pedal-buttons button small{height:17px;min-width:19px;font-size:9px}
+  .pedal-buttons #g{
+    flex-basis:clamp(54px,11.5vw,74px);width:clamp(54px,11.5vw,74px);
+    height:clamp(57px,12vw,76px)!important;
+  }
+  #meter.hud-card{right:2vw;left:auto;top:17vh;bottom:auto;width:clamp(145px,36vw,190px)}
+  #navigation-card{left:2vw;top:2vh;width:clamp(150px,38vw,230px)}
+  #tools{top:2vh;right:2vw;max-width:55vw}
+  #action{right:2vw;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 84px)}
+}
+@media (hover:none) and (pointer:coarse) and (orientation:portrait){
+  footer{left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));gap:5px}
+  .steering-buttons{gap:4px}
+  .steering-buttons button{width:clamp(43px,12vw,54px);height:clamp(43px,12vw,54px);border-radius:12px}
+  .pedal-buttons{gap:4px}
+  .pedal-buttons button{flex-basis:clamp(45px,13vw,56px);width:clamp(45px,13vw,56px);height:clamp(48px,13.5vw,59px)}
+  .pedal-buttons #g{flex-basis:clamp(49px,14vw,61px);width:clamp(49px,14vw,61px);height:clamp(54px,15vw,66px)!important}
+  #meter.hud-card{top:21vh;width:39vw;padding:8px}
+  #speed{font-size:clamp(35px,8vh,48px)}
+  #action{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 72px)}
+  #tools{max-width:52vw;gap:4px}
+  #tools button{padding:5px 7px;font-size:9px}
+}
+@media (hover:none) and (pointer:coarse) and (max-width:390px){
+  .pedal-buttons{gap:3px}
+  .pedal-buttons button{flex-basis:clamp(43px,12.5vw,50px);width:clamp(43px,12.5vw,50px)}
+  .pedal-buttons #g{flex-basis:clamp(47px,13.5vw,55px);width:clamp(47px,13.5vw,55px)}
+}
