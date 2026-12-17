@@ -8,8 +8,14 @@
   <script src="lib/three.js"></script>
 </head>
 <body>
-<div id="hud"><div id="guidance" hidden></div><div id="finish" class="panel" hidden><h3>نتیجه مسابقه</h3><p id="resultText"></p><button onclick="$('finish').hidden=true;race()">مسابقه دوباره</button> <button onclick="$('finish').hidden=true">ادامه رانندگی</button></div><canvas id="mini" width="360" height="270" onclick="openUI(1)"></canvas><div id="info" class="panel">آزادی • نقشه را لمس کن</div>
-<div id="tools"><button id="free" onclick="reset()">↻ آزادسازی</button> <button class="a" onclick="openUI(2)">گاراژ</button> <button id="view">دوربین ۱</button> <button onclick="keys={};steer=turn=0;$('prefs').hidden=!$('prefs').hidden">تنظیمات</button></div>
+<div id="hud">
+<div id="navigation-card" class="hud-card">
+  <div class="hud-card-head"><span class="hud-eyebrow">نقشه زنده</span><span class="hud-region">TEHRAN <i>•</i> IR</span></div>
+  <div class="map-frame"><canvas id="mini" width="360" height="270" onclick="openUI(1)"></canvas><span class="map-live-dot"></span></div>
+  <div id="info" class="hud-location">آزادی • نقشه را لمس کن</div>
+</div>
+<div id="guidance" hidden></div>
+<div id="finish" class="panel" hidden><h3>نتیجه مسابقه</h3><p id="resultText"></p><button onclick="$('finish').hidden=true;race()">مسابقه دوباره</button> <button onclick="$('finish').hidden=true">ادامه رانندگی</button></div><div id="tools"><button id="free" onclick="reset()">↻ آزادسازی</button> <button class="a" onclick="openUI(2)">گاراژ</button> <button id="view">دوربین ۱</button> <button onclick="keys={};steer=turn=0;$('prefs').hidden=!$('prefs').hidden">تنظیمات</button></div>
 <canvas id="dash" width="1000" height="500" hidden></canvas>
 <div id="msg"></div>
 <div id="action"><button id="h">بوق</button> <button id="drift">دریفت</button></div>
@@ -24,7 +30,12 @@
 <button id="quality">گرافیک بالا</button>
 <button onclick="reset();$('prefs').hidden=true">بازگشت به مسیر</button>
 <button onclick="$('prefs').hidden=true">بستن ×</button></div>
-<footer><div id="steer" hidden style="display:none">GT</div><div id="arrows"><button id="l">❮</button> <button id="r">❯</button></div><div id="meter"><b id="speed">000</b>KM/H<div id="bar"></div></div><div><button id="b" style="font-size:16px">ترمز<br>E</button> <button id="rev" style="font-size:16px">دنده عقب<br>S</button> <button id="g" style="background:#17ac86cc">گاز<br>W</button></div></footer></div>
+<footer><div id="steer" hidden style="display:none">GT</div><div id="arrows" class="hud-control-block steering-controls"><span class="control-caption">فرمان</span><div class="steering-buttons"><button id="l" aria-label="چپ">❮</button><button id="r" aria-label="راست">❯</button></div></div><div id="meter" class="hud-card">
+  <div class="meter-head"><span class="meter-caption">سرعت خودرو</span><span id="gear" class="gear-chip">D</span></div>
+  <div class="meter-reading"><b id="speed">000</b><span class="meter-unit">KM/H</span></div>
+  <div id="bar"></div>
+  <div class="meter-foot"><span>رهگذر GT</span><span>DRIVE SYSTEM</span></div>
+</div><div class="hud-control-block pedal-controls"><span class="control-caption">پدال‌ها</span><div class="pedal-buttons"><button id="b">ترمز<small>E</small></button><button id="rev">دنده عقب<small>S</small></button><button id="g">گاز<small>W</small></button></div></div></footer></div>
 <div id="atlas" class="panel" hidden>برای مسیریابی مقصد را لمس کن<canvas width="960" height="720" id="big"></canvas><button onclick="closeUI()">بازگشت</button> <button onclick="goal=null;closeUI()">لغو مسیر</button> <button class="a" onclick="race()">مسابقه با ۳ رقیب</button></div>
 <div class="panel" id="shop" hidden><h3>گاراژ رهگذر • ۳۰۰ km/h</h3><label>رنگ بدنه<input id="paint" type="color" value="#ff4b22"></label><button id="mount"></button> <button id="repair">تعمیر</button><br><button class="a" id="go" onclick="save()">ساخت و رانندگی</button> <button onclick="closeUI()">انصراف</button><div id="fields"></div></div>
 
