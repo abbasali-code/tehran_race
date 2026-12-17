@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>رهگذر</title>
   <link rel="stylesheet" href="css/game.css">
-  <script src="lib/three.js"></script>
 </head>
 <body>
 <div id="hud">
@@ -58,6 +57,6 @@
 <div id="atlas" class="panel" hidden>برای مسیریابی مقصد را لمس کن<canvas width="960" height="720" id="big"></canvas><button onclick="closeUI()">بازگشت</button> <button onclick="goal=null;closeUI()">لغو مسیر</button> <button class="a" onclick="race()">مسابقه با ۳ رقیب</button></div>
 <div class="panel" id="shop" hidden><h3>گاراژ رهگذر • ۳۰۰ km/h</h3><label>رنگ بدنه<input id="paint" type="color" value="#ff4b22"></label><button id="mount"></button> <button id="repair">تعمیر</button><br><button class="a" id="go" onclick="save()">ساخت و رانندگی</button> <button onclick="closeUI()">انصراف</button><div id="fields"></div></div>
 
-<script src="js/game.js"></script>
+<script type="module" src="js/game.js"></script>
 </body>
 </html>
