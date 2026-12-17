@@ -1,13 +1,16 @@
+import * as THREE from '../lib/three.module.js';
 const T=THREE,$=s=>document.getElementById(s),{sin,cos,PI,hypot,abs,min,max}=Math,S=new T.Scene,C=new T.PerspectiveCamera(62,1,.08,1600),R=new T.WebGLRenderer({antialias:true});
 R.domElement.id='world';document.body.append(R.domElement)
 let high=true,ui=0,mode=0,X=2.55,Z=128,A=0,V=6,goal=null,route=[],keys={},lap=0,timer=0,best=0;
 let quality=1
-const desktopMode=matchMedia('(hover: hover) and (pointer: fine) and (min-width: 700px)').matches;
+const touchDevice=(navigator.maxTouchPoints||0)>0||('ontouchstart' in window)||matchMedia('(pointer:coarse)').matches;
+const desktopMode=matchMedia('(min-width:600px) and (min-height:650px)').matches;
 let desktopHudActive=!desktopMode;
 if(desktopMode){
  document.body.classList.add('desktop-mode');
  V=0;
 }
+if(touchDevice)document.body.classList.add('touch-device');
 function activateDesktopHUD(){
  if(!desktopMode)return;
  desktopHudActive=true;
@@ -24,7 +27,7 @@ function resize(){
  R.setSize(W,H,false);R.domElement.style.width=w+'px';R.domElement.style.height=h+'px'
  $('quality').textContent=quality===2?'4K • '+R.domElement.width+'×'+R.domElement.height:quality?'گرافیک بالا':'گرافیک سبک'
 }
-onresize=resize;resize();$('quality').onclick=()=>{quality=(quality+1)%3;high=quality>0;resize()}
+window.onresize=resize;resize();$('quality').onclick=()=>{quality=(quality+1)%3;high=quality>0;resize()}
 $('view').onclick=()=>{$('view').textContent=['دوربین ۱','نزدیک','کاپوت','هوایی','کابین'][mode=(mode+1)%5]}
 S.background=new T.Color(0x84cef8);S.fog=new T.FogExp2(0xffe6ce,.0031)
 let sun=new T.DirectionalLight(0xffedd5,2.1);sun.position.set(-80,110,40);S.add(sun,new T.HemisphereLight(0xfffaff,0x9396ae,1.65))
@@ -432,7 +435,7 @@ k.translate(X,Z);k.rotate(A);k.fillStyle='#d9ff4f';k.strokeStyle='#101a2b';k.lin
 $('big').onclick=e=>{let r=e.target.getBoundingClientRect();goal=snap((e.clientX-r.left)*1500/r.width-790,(e.clientY-r.top)*1125/r.height-562.5);closeUI()}
 function race(){$('finish').hidden=true;closeUI();rank=4;notifyTime=0;raceTime=heat=0;X=350;Z=0;A=camHeading=turn=slip=V=timer=blocked=reverseHold=0;goal=null;lap=1}
 for(let id of ['l','r','b','rev','g','drift','h']){let e=$(id);e.onpointerdown=t=>{e.setPointerCapture(t.pointerId);keys[id]=1};e.onlostpointercapture=e.onpointercancel=e.onpointerup=()=>keys[id]=0}
-onblur=()=>{keys={};steer=0;heldWheel=null;turn=slip=0}
+window.onblur=()=>{keys={};steer=0;heldWheel=null;turn=slip=0}
 const keyboardMap={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'g',ArrowDown:'rev',KeyA:'l',KeyD:'r',KeyW:'g',KeyS:'rev',KeyE:'b',Space:'drift',KeyH:'h'};
 function handleKeyboard(e,pressed){
  if(desktopMode&&!desktopHudActive){e.preventDefault();return}
@@ -657,4 +660,18 @@ C.position.set(X-d*sin(a),y,Z+d*cos(a));C.lookAt(X+look*sin(a),ui===2?.8:1,Z-loo
 if(ui===2)C.setViewOffset(innerWidth,innerHeight,innerWidth>innerHeight?min(innerWidth*.215,200):0,innerWidth>innerHeight?0:innerHeight*.23,innerWidth,innerHeight)
 if(ui!==1)R.render(S,C);requestAnimationFrame(frame)}
 requestAnimationFrame(frame)
+
+/* Bridge module-scoped game actions/state used by HTML inline controls. */
+Object.assign(window,{$,openUI,reset,chase,closeUI,race,save,activateDesktopHUD});
+Object.defineProperties(window,{
+ keys:{configurable:true,get:()=>keys,set:value=>{keys=value}},
+ steer:{configurable:true,get:()=>steer,set:value=>{steer=value}},
+ turn:{configurable:true,get:()=>turn,set:value=>{turn=value}},
+ lighting:{configurable:true,get:()=>lighting,set:value=>{lighting=value}},
+ wet:{configurable:true,get:()=>wet,set:value=>{wet=value}},
+ mute:{configurable:true,get:()=>mute,set:value=>{mute=value}},
+ sensitivity:{configurable:true,get:()=>sensitivity,set:value=>{sensitivity=value}},
+ assist:{configurable:true,get:()=>assist,set:value=>{assist=value}},
+ goal:{configurable:true,get:()=>goal,set:value=>{goal=value}}
+});
 
