@@ -244,3 +244,6 @@ body.touch-device #speed{font-size:clamp(35px,7vh,53px)}
   body.touch-device #meter.hud-card{top:15vh}
   body.touch-device #action{bottom:calc(max(7px,env(safe-area-inset-bottom)) + 60px)}
 }
+
+body.desktop-mode:not(.desktop-hud-ready) footer{visibility:hidden!important}
+body.desktop-mode.desktop-hud-ready footer{visibility:visible}
