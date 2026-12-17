@@ -148,48 +148,21 @@ footer .hud-control-block{display:flex;flex-direction:column;gap:7px;pointer-eve
   #action{bottom:calc(2vh + 68px)}
 }
 
-/* ===== RAHGZR GT • final device layouts ===== */
-#activate-desktop-hud{
-  position:fixed!important;top:16px;left:50%;transform:translateX(-50%);
-  z-index:60;width:min(270px,82vw)!important;height:46px!important;
-  display:flex;align-items:center;justify-content:center;gap:12px;
-}
-#activate-desktop-hud span{font-size:19px}
-body.desktop-mode #desktop-welcome{display:grid!important}
-body.desktop-mode:not(.desktop-hud-ready) #desktop-welcome{opacity:1;visibility:visible;pointer-events:auto}
-body.desktop-mode.desktop-hud-ready #desktop-welcome{opacity:0;visibility:hidden;pointer-events:none}
-body.desktop-mode:not(.desktop-hud-ready) #navigation-card,
-body.desktop-mode:not(.desktop-hud-ready) #tools,
-body.desktop-mode:not(.desktop-hud-ready) #meter,
-body.desktop-mode:not(.desktop-hud-ready) #action,
-body.desktop-mode:not(.desktop-hud-ready) #msg,
-body.desktop-mode:not(.desktop-hud-ready) #guidance,
-body.desktop-mode:not(.desktop-hud-ready) #finish{visibility:hidden!important;opacity:0!important}
-body.desktop-mode.desktop-hud-ready #navigation-card,
-body.desktop-mode.desktop-hud-ready #tools,
-body.desktop-mode.desktop-hud-ready #meter,
-body.desktop-mode.desktop-hud-ready #action,
-body.desktop-mode.desktop-hud-ready #msg,
-body.desktop-mode.desktop-hud-ready #guidance,
-body.desktop-mode.desktop-hud-ready #finish{visibility:visible;opacity:1}
-body.desktop-mode:not(.touch-device) footer .steering-controls,
-body.desktop-mode:not(.touch-device) footer .pedal-controls,
-body.desktop-mode:not(.touch-device) #action{display:none!important}
-body.desktop-mode:not(.touch-device) footer{pointer-events:none!important}
-body.desktop-mode.touch-device footer .steering-controls,
-body.desktop-mode.touch-device footer .pedal-controls{display:flex!important}
-body.desktop-mode.touch-device #action{display:flex!important}
 
-/* Phones and touch devices: remove the redundant pedal heading and use compact controls. */
+/* ===== RAHGZR GT • optional desktop HUD + mobile touch controls ===== */
+#activate-desktop-hud{display:none}
 body.touch-device .pedal-controls>.control-caption{display:none!important}
+
+/* Mobile: full driving HUD and touch controls are always available. */
 body.touch-device footer{
   position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));
   display:flex;flex-direction:row;justify-content:space-between;align-items:flex-end;gap:6px;
-  pointer-events:none;
+  pointer-events:none;visibility:visible!important;opacity:1!important;
 }
 body.touch-device footer .steering-controls,
-body.touch-device footer .pedal-controls{display:flex!important;flex:0 0 auto;pointer-events:auto;gap:4px}
-body.touch-device .steering-controls>.control-caption{font-size:8px}
+body.touch-device footer .pedal-controls{
+  display:flex!important;flex:0 0 auto;pointer-events:auto;visibility:visible!important;opacity:1!important;
+}
 body.touch-device .steering-buttons{display:flex;gap:5px}
 body.touch-device .steering-buttons button{
   width:clamp(44px,11vw,62px);height:clamp(44px,11vw,62px);
@@ -213,29 +186,86 @@ body.touch-device #meter.hud-card{
   width:clamp(145px,36vw,205px);padding:9px 11px;
 }
 body.touch-device #navigation-card{position:fixed;top:2vh;left:2vw;width:clamp(145px,37vw,235px)}
-body.touch-device #tools{top:2vh;right:2vw;max-width:54vw;gap:4px}
+body.touch-device #tools{top:2vh;right:2vw;max-width:54vw}
 body.touch-device #action{
   position:fixed;right:2vw;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 77px);
   display:flex;gap:5px;
 }
 body.touch-device #action button{min-width:48px;padding:6px 8px;font-size:9px}
-body.touch-device #speed{font-size:clamp(35px,7vh,53px)}
 
-/* Larger touch screens keep the intro, then receive tablet-sized touch controls. */
+/* Desktop and Surface-sized screens: no forced intro, pedals remain visible. */
 @media (min-width:600px) and (min-height:650px){
-  body.desktop-mode.touch-device footer{left:2vw;right:2vw;bottom:2.5vh}
-  body.desktop-mode.touch-device .steering-buttons button{width:64px;height:64px}
-  body.desktop-mode.touch-device .pedal-buttons button{width:66px;height:66px;flex-basis:66px;font-size:12px}
-  body.desktop-mode.touch-device .pedal-buttons #g{width:72px;flex-basis:72px;height:76px!important}
-  body.desktop-mode.touch-device #meter.hud-card{top:17vh;right:2vw;width:190px}
+  #activate-desktop-hud{
+    display:flex;position:fixed;top:14px;left:50%;transform:translateX(-50%);
+    z-index:60;width:190px;height:40px;padding:7px 12px;
+    align-items:center;justify-content:center;border-radius:11px;
+    background:linear-gradient(110deg,#e1ff72,#a9d943);color:#17220b;
+    border:1px solid rgba(228,255,147,.65);
+    box-shadow:0 7px 22px rgba(0,0,0,.22);
+    font:800 12px 'Peyda',Tahoma,sans-serif;cursor:pointer;
+  }
+  #desktop-welcome{display:none!important}
+  body.desktop-mode:not(.desktop-hud-ready) #navigation-card,
+  body.desktop-mode:not(.desktop-hud-ready) #tools,
+  body.desktop-mode:not(.desktop-hud-ready) #meter,
+  body.desktop-mode:not(.desktop-hud-ready) #action,
+  body.desktop-mode:not(.desktop-hud-ready) #msg,
+  body.desktop-mode:not(.desktop-hud-ready) #guidance,
+  body.desktop-mode:not(.desktop-hud-ready) #finish{
+    visibility:hidden!important;opacity:0!important;pointer-events:none!important;
+  }
+  body.desktop-mode.desktop-hud-ready #navigation-card,
+  body.desktop-mode.desktop-hud-ready #tools,
+  body.desktop-mode.desktop-hud-ready #meter,
+  body.desktop-mode.desktop-hud-ready #action,
+  body.desktop-mode.desktop-hud-ready #msg,
+  body.desktop-mode.desktop-hud-ready #guidance,
+  body.desktop-mode.desktop-hud-ready #finish{
+    visibility:visible;opacity:1;pointer-events:auto;
+  }
+  body.desktop-mode footer{
+    display:flex!important;position:fixed;left:2vw;right:2vw;bottom:2.5vh;
+    justify-content:space-between;align-items:flex-end;pointer-events:none;
+    visibility:visible!important;opacity:1!important;
+  }
+  body.desktop-mode footer .steering-controls,
+  body.desktop-mode footer .pedal-controls{
+    display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto;
+  }
+  body.desktop-mode .steering-buttons button{width:62px;height:62px}
+  body.desktop-mode .pedal-buttons button{
+    width:66px;flex-basis:66px;height:62px;font-size:12px;
+  }
+  body.desktop-mode .pedal-buttons #g{
+    width:72px;flex-basis:72px;height:70px!important;
+  }
+  body.desktop-mode #navigation-card{top:2vh;left:2vw;width:250px}
+  body.desktop-mode #tools{top:2vh;right:2vw;max-width:48vw}
+  body.desktop-mode #meter.hud-card{
+    position:fixed;top:auto;bottom:2vh;left:50%;right:auto;
+    width:200px;transform:translateX(-50%);
+  }
+  body.desktop-mode #action{right:2vw;bottom:calc(2.5vh + 82px)}
 }
+
+/* Compact phones and portrait touch screens. */
 @media (max-width:430px){
   body.touch-device footer{left:7px;right:7px;gap:3px}
   body.touch-device .steering-buttons{gap:3px}
-  body.touch-device .steering-buttons button{width:clamp(41px,11vw,48px);height:clamp(41px,11vw,48px)}
+  body.touch-device .steering-buttons button{
+    width:clamp(41px,11vw,48px);height:clamp(41px,11vw,48px)
+  }
   body.touch-device .pedal-buttons{gap:3px}
-  body.touch-device .pedal-buttons button{flex-basis:clamp(42px,12vw,50px);width:clamp(42px,12vw,50px)}
-  body.touch-device .pedal-buttons #g{flex-basis:clamp(46px,13vw,54px);width:clamp(46px,13vw,54px)}
+  body.touch-device .pedal-buttons button{
+    flex-basis:clamp(42px,12vw,50px);width:clamp(42px,12vw,50px);
+    height:clamp(45px,13.5vw,56px)
+  }
+  body.touch-device .pedal-buttons #g{
+    flex-basis:clamp(46px,13vw,54px);width:clamp(46px,13vw,54px);
+    height:clamp(51px,14.5vw,62px)!important
+  }
+  body.touch-device #meter.hud-card{width:39vw;padding:8px}
+  body.touch-device #speed{font-size:clamp(35px,8vh,48px)}
 }
 @media (orientation:landscape) and (max-height:520px){
   body.touch-device footer{bottom:max(7px,env(safe-area-inset-bottom))}
@@ -244,6 +274,3 @@ body.touch-device #speed{font-size:clamp(35px,7vh,53px)}
   body.touch-device #meter.hud-card{top:15vh}
   body.touch-device #action{bottom:calc(max(7px,env(safe-area-inset-bottom)) + 60px)}
 }
-
-body.desktop-mode:not(.desktop-hud-ready) footer{visibility:hidden!important}
-body.desktop-mode.desktop-hud-ready footer{visibility:visible}
