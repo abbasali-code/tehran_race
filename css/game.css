@@ -147,3 +147,55 @@ footer .hud-control-block{display:flex;flex-direction:column;gap:7px;pointer-eve
   footer{bottom:2vh}
   #action{bottom:calc(2vh + 68px)}
 }
+
+/* ===== RAHGZR GT • pedal sizing refinement ===== */
+.pedal-buttons{
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:flex-end;
+  gap:6px;
+}
+.pedal-buttons button{
+  flex:0 0 clamp(50px,4.2vw,72px);
+  width:clamp(50px,4.2vw,72px);
+  height:clamp(48px,6.8vh,64px);
+  min-width:0;
+  padding:4px 3px;
+  border-radius:14px;
+  gap:4px;
+  font-size:12px;
+}
+.pedal-buttons button small{
+  height:18px;
+  min-width:20px;
+  padding:0 4px;
+  border-radius:6px;
+  font-size:9px;
+}
+.pedal-buttons #g{
+  flex-basis:clamp(54px,4.6vw,78px);
+  width:clamp(54px,4.6vw,78px);
+  height:clamp(56px,7.8vh,72px)!important;
+  border-radius:15px;
+}
+@media (orientation:portrait){
+  .pedal-buttons{gap:5px}
+  .pedal-buttons button{
+    flex-basis:clamp(46px,12vw,62px);
+    width:clamp(46px,12vw,62px);
+    height:clamp(46px,12vw,62px);
+  }
+  .pedal-buttons #g{
+    flex-basis:clamp(50px,13vw,68px);
+    width:clamp(50px,13vw,68px);
+    height:clamp(52px,14vw,68px)!important;
+  }
+}
+@media (max-height:520px) and (orientation:landscape){
+  .pedal-buttons button{
+    height:48px;
+  }
+  .pedal-buttons #g{
+    height:56px!important;
+  }
+}
