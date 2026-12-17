@@ -5,7 +5,7 @@ let high=true,ui=0,mode=0,X=2.55,Z=128,A=0,V=6,goal=null,route=[],keys={},lap=0,
 let quality=1
 const touchDevice=(navigator.maxTouchPoints||0)>0||matchMedia('(pointer:coarse)').matches;
 const desktopMode=matchMedia('(min-width:600px) and (min-height:650px)').matches;
-let desktopHudActive=!desktopMode;
+let desktopHudActive=false;
 if(desktopMode){
  document.body.classList.add('desktop-mode');
  V=0;
@@ -13,11 +13,14 @@ if(desktopMode){
 if(touchDevice)document.body.classList.add('touch-device');
 function activateDesktopHUD(){
  if(!desktopMode)return;
- desktopHudActive=true;
- document.body.classList.add('desktop-hud-ready');
- V=0;
- sound();
- note('HUD فعال شد • آماده رانندگی');
+ desktopHudActive=!desktopHudActive;
+ document.body.classList.toggle('desktop-hud-ready',desktopHudActive);
+ const button=$('activate-desktop-hud');
+ if(button)button.textContent=desktopHudActive?'مخفی‌کردن HUD':'فعال‌کردن HUD';
+ if(desktopHudActive){
+  sound();
+  note('HUD کامل فعال شد');
+ }
 }
 window.activateDesktopHUD=activateDesktopHUD;
 function resize(){
@@ -438,7 +441,6 @@ for(let id of ['l','r','b','rev','g','drift','h']){let e=$(id);e.onpointerdown=t
 window.onblur=()=>{keys={};steer=0;heldWheel=null;turn=slip=0}
 const keyboardMap={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'g',ArrowDown:'rev',KeyA:'l',KeyD:'r',KeyW:'g',KeyS:'rev',KeyE:'b',Space:'drift',KeyH:'h'};
 function handleKeyboard(e,pressed){
- if(desktopMode&&!desktopHudActive){e.preventDefault();return}
  let id=keyboardMap[e.code]||({a:'l',d:'r',w:'g',s:'rev',e:'b',' ':'drift',h:'h'}[String(e.key).toLowerCase()]);
  if(id){keys[id]=+pressed;e.preventDefault()}
  if(pressed&&e.key==='Escape')closeUI()
