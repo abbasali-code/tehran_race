@@ -414,7 +414,14 @@ $('big').onclick=e=>{let r=e.target.getBoundingClientRect();goal=snap((e.clientX
 function race(){$('finish').hidden=true;closeUI();rank=4;notifyTime=0;raceTime=heat=0;X=350;Z=0;A=camHeading=turn=slip=V=timer=blocked=reverseHold=0;goal=null;lap=1}
 for(let id of ['l','r','b','g','drift','h']){let e=$(id);e.onpointerdown=t=>{e.setPointerCapture(t.pointerId);keys[id]=1};e.onlostpointercapture=e.onpointercancel=e.onpointerup=()=>keys[id]=0}
 onblur=()=>{keys={};steer=0;heldWheel=null;turn=slip=0}
-onkeydown=onkeyup=e=>{let id={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'g',ArrowDown:'b',a:'l',d:'r',w:'g',s:'b',' ':'drift',h:'h'}[e.key];if(id)keys[id]=+(e.type==='keydown');if(e.key==='Escape')closeUI()}
+const keyboardMap={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'g',ArrowDown:'b',KeyA:'l',KeyD:'r',KeyW:'g',KeyS:'b',Space:'drift',KeyH:'h'};
+function handleKeyboard(e,pressed){
+ let id=keyboardMap[e.code]||({a:'l',d:'r',w:'g',s:'b',' ':'drift',h:'h'}[String(e.key).toLowerCase()]);
+ if(id){keys[id]=+pressed;e.preventDefault()}
+ if(pressed&&e.key==='Escape')closeUI()
+}
+addEventListener('keydown',e=>handleKeyboard(e,true));
+addEventListener('keyup',e=>handleKeyboard(e,false));
 let clock=.25,lighting=0,wet=false,autoRain=false,night=0,damage=0,immune=0,slip=0,steer=0,heat=0,caught=0,notifyTime=0,sim=0,audio,engine,gain,horn,braking,siren,mute=false
 let policeTrail=[],raceTime=0,rank=1
 const clamp=(v,l=0,h=1)=>max(l,min(h,v))
