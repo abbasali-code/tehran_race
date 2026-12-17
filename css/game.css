@@ -1,3 +1,21 @@
+@font-face{
+  font-family:'Peyda';
+  src:url('../fonts/PeydaWeb-Regular.ttf') format('truetype');
+  font-style:normal;
+  font-weight:400;
+  font-display:swap
+}
+@font-face{
+  font-family:'Peyda';
+  src:url('../fonts/PeydaWeb-ExtraBold.ttf') format('truetype');
+  font-style:normal;
+  font-weight:800;
+  font-display:swap
+}
+h1,h2,h3,h4,strong,b,#tools button,#info,#msg,#guidance,.panel button{
+  font-family:'Peyda',Tahoma,sans-serif;
+  font-weight:800
+}
 *{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#142534;color:white;font:bold 15px Arial,sans-serif;overflow:hidden}#world{position:fixed;inset:0;z-index:-1}button,select,input,.panel{background:#0b1c2ce6;border:1px solid #ffffff59;border-radius:14px;color:white;padding:10px;font:inherit;line-height:1.35}button:active,.on,.a{background:#61ffcb;color:#07253b}#mini{width:min(27vw,34vh);border:2px solid #ffffff99;border-radius:22px;display:block;margin:10px}#tools{position:absolute;right:10px;top:10px;direction:rtl;max-width:60%;line-height:3}footer{position:absolute;bottom:5%;left:3%;right:3%;display:flex;justify-content:space-between;align-items:end}footer button{width:min(13vw,22vh);height:min(14vw,22vh);font-size:26px;border-radius:23px;background:#09213799}#meter{position:absolute;left:62%;transform:translateX(-50%);text-align:center;background:#081827c9;padding:5px 16px;border-radius:16px;font:italic bold 11px Arial;letter-spacing:2px}#speed{font-size:36px;display:block}#bar{height:4px;background:#65ffd1;margin:6px 0}#shop,#atlas{position:fixed;right:2%;top:3%;max-height:94%;width:min(43%,390px);overflow:auto;touch-action:pan-y;direction:rtl;padding:14px}#shop *{touch-action:pan-y}select,input{width:63%;height:39px;margin:3px}label{display:flex;align-items:center;justify-content:space-between}#atlas{width:min(96%,105vh);left:50%;transform:translateX(-50%);text-align:center}#big{width:100%;display:block;margin:8px auto}#info{margin:10px;width:fit-content;font-size:13px;direction:rtl}h3{margin:4px;color:#61ffcb}
 #tools button,#info,footer button,#meter{border:1px solid #ffffff50;background:linear-gradient(160deg,#102338ed,#061323bd);box-shadow:0 4px 14px #0003}
 #tools .a{background:#52f6ce;color:#07253b}#meter{left:67%;border-bottom:3px solid #55ffcd}#mini{border-radius:16px}footer button{border-radius:29%}#speed{font-size:30px}
@@ -14,7 +32,7 @@
 #shop button{font-size:13px;margin:4px 0}button:disabled{opacity:.35}#meter{left:65%}
 @media(orientation:portrait){#meter{left:50%}#msg{top:26%}#action{bottom:19%}}
 :root{--accent:#d9ff4f}
-body{font-family:Tahoma,Arial,sans-serif}
+body{font-family:'Peyda',Tahoma,Arial,sans-serif}
 #tools{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:5px;max-width:62%;top:3%;right:2%}
 #tools button,#action button,#info{font-size:clamp(11px,3.2vh,15px);border-radius:8px;padding:9px 12px;background:#0b1528de;border:1px solid #e3f5ff42}
 #tools .a{background:var(--accent);color:#15201a}
@@ -26,8 +44,8 @@ body{font-family:Tahoma,Arial,sans-serif}
 #bar{background:var(--accent);height:3px;margin:4px 0}
 footer{bottom:4%;left:2%;right:2%}
 footer>div:last-child,#arrows:not([hidden]),#action{display:flex;gap:1.1vw;align-items:end}
-footer button,#g,#b,#rev{height:min(18vw,22vh);width:min(13vw,21vh);padding:0;border-radius:20px;font:bold 20px Arial;background:#071323a8;border:1px solid #e9ffff80;box-shadow:inset 0 3px 4px #ffffff18,0 6px 20px #0002;line-height:1.3}
-#b,#rev{font:700 13px Tahoma!important;color:#ffd9c6}
+footer button,#g,#b,#rev{height:min(18vw,22vh);width:min(13vw,21vh);padding:0;border-radius:20px;font:700 20px 'Peyda',Tahoma,sans-serif;background:#071323a8;border:1px solid #e9ffff80;box-shadow:inset 0 3px 4px #ffffff18,0 6px 20px #0002;line-height:1.3}
+#b,#rev{font:700 13px 'Peyda',Tahoma,sans-serif!important;color:#ffd9c6}
 #g{height:min(21vw,26vh);background:linear-gradient(#dcff64e8,#acdf27e0)!important;color:#13210c}
 footer button:active,#action button:active{background:#e8ff9b;color:black;transform:scale(.94)}
 #action{bottom:32%;right:2%;gap:5px}
