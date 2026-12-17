@@ -32,7 +32,7 @@ h1,h2,h3,h4,strong,b,#tools button,#info,#msg,#guidance,.panel button{
 #shop button{font-size:13px;margin:4px 0}button:disabled{opacity:.35}#meter{left:65%}
 @media(orientation:portrait){#meter{left:50%}#msg{top:26%}#action{bottom:19%}}
 :root{--accent:#d9ff4f}
-body{font-family:'Peyda',Tahoma,Arial,sans-serif}
+body{font-family:'Peyda',Tahoma,Arial,sans-serif;font-weight:400}
 #tools{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:5px;max-width:62%;top:3%;right:2%}
 #tools button,#action button,#info{font-size:clamp(11px,3.2vh,15px);border-radius:8px;padding:9px 12px;background:#0b1528de;border:1px solid #e3f5ff42}
 #tools .a{background:var(--accent);color:#15201a}
