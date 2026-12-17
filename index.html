@@ -8,6 +8,7 @@
 </head>
 <body>
 <div id="hud">
+<button id="activate-desktop-hud" type="button" onclick="activateDesktopHUD()">فعال‌کردن HUD</button>
 <div id="navigation-card" class="hud-card">
   <div class="hud-card-head"><span class="hud-eyebrow">نقشه زنده</span><span class="hud-region">TEHRAN <i>•</i> IR</span></div>
   <div class="map-frame"><canvas id="mini" width="360" height="270" onclick="openUI(1)"></canvas><span class="map-live-dot"></span></div>
@@ -35,25 +36,6 @@
   <div id="bar"></div>
   <div class="meter-foot"><span>رهگذر GT</span><span>DRIVE SYSTEM</span></div>
 </div><div class="hud-control-block pedal-controls"><span class="control-caption">پدال‌ها</span><div class="pedal-buttons"><button id="b">ترمز<small>E</small></button><button id="rev">دنده عقب<small>S</small></button><button id="g">گاز<small>W</small></button></div></div></footer></div>
-<div id="desktop-welcome" aria-labelledby="desktop-welcome-title">
-  <div class="welcome-glow"></div>
-  <section class="welcome-card">
-    <div class="welcome-brand"><span class="welcome-mark">R</span><span>RAHGZR <b>GT</b></span><i>DRIVING SIMULATOR</i></div>
-    <p class="welcome-kicker">TEHRAN • OPEN CITY</p>
-    <h1 id="desktop-welcome-title">آماده‌ی رانندگی هستی؟</h1>
-    <p class="welcome-copy">برای شروع، راهنمای کنترل‌ها رو ببین و HUD دسکتاپ رو فعال کن.</p>
-    <div class="desktop-key-guide">
-      <div class="key-guide-item"><span class="key-pair"><kbd>W</kbd></span><span>گاز</span></div>
-      <div class="key-guide-item"><span class="key-pair"><kbd>S</kbd></span><span>دنده عقب</span></div>
-      <div class="key-guide-item"><span class="key-pair"><kbd>E</kbd></span><span>ترمز</span></div>
-      <div class="key-guide-item"><span class="key-pair"><kbd>A</kbd><kbd>D</kbd></span><span>فرمان چپ و راست</span></div>
-      <div class="key-guide-item"><span class="key-pair"><kbd>Space</kbd></span><span>دریفت</span></div>
-      <div class="key-guide-item"><span class="key-pair"><kbd>H</kbd></span><span>بوق</span></div>
-    </div>
-    <button id="activate-desktop-hud" type="button" onclick="activateDesktopHUD()">فعال‌کردن HUD <span>←</span></button>
-    <p class="welcome-footnote">در دسکتاپ، رانندگی با کیبورد انجام می‌شه؛ دکمه‌های لمسی نمایش داده نمی‌شن.</p>
-  </section>
-</div>
 <div id="atlas" class="panel" hidden>برای مسیریابی مقصد را لمس کن<canvas width="960" height="720" id="big"></canvas><button onclick="closeUI()">بازگشت</button> <button onclick="goal=null;closeUI()">لغو مسیر</button> <button class="a" onclick="race()">مسابقه با ۳ رقیب</button></div>
 <div class="panel" id="shop" hidden><h3>گاراژ رهگذر • ۳۰۰ km/h</h3><label>رنگ بدنه<input id="paint" type="color" value="#ff4b22"></label><button id="mount"></button> <button id="repair">تعمیر</button><br><button class="a" id="go" onclick="save()">ساخت و رانندگی</button> <button onclick="closeUI()">انصراف</button><div id="fields"></div></div>
 
