@@ -440,7 +440,7 @@ function mix(){
  if(!audio)return
  let on=!(mute||ui||document.hidden||!$('prefs').hidden),set=(param,n)=>param.setTargetAtTime(on?n:0,audio.currentTime,.045)
  engine.frequency.setTargetAtTime((cfg[0]>=4?70:36)+(abs(V)%17)*4+abs(V)*.62+cfg[1]*9,audio.currentTime,.08)
- set(gain,.021+(keys.g?.025:0));set(horn[1],keys.h?.09:0);set(braking,abs(V)>4&&(keys.b||abs(slip)>.21)?.32:0)
+ set(gain,.021+(keys.g?.025:0));set(horn[1],keys.h?.09:0);set(braking,((V>4&&keys.b)||abs(slip)>.21)?.32:0)
  siren[0].frequency.value=780+210*sin(sim*8);set(siren[1],heat?.045:0)
 }
 document.addEventListener('visibilitychange',()=>{keys={};steer=0;if(audio&&document.hidden)audio.suspend()})
