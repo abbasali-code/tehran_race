@@ -2,6 +2,21 @@ const T=THREE,$=s=>document.getElementById(s),{sin,cos,PI,hypot,abs,min,max}=Mat
 R.domElement.id='world';document.body.append(R.domElement)
 let high=true,ui=0,mode=0,X=2.55,Z=128,A=0,V=6,goal=null,route=[],keys={},lap=0,timer=0,best=0;
 let quality=1
+const desktopMode=matchMedia('(hover: hover) and (pointer: fine) and (min-width: 700px)').matches;
+let desktopHudActive=!desktopMode;
+if(desktopMode){
+ document.body.classList.add('desktop-mode');
+ V=0;
+}
+function activateDesktopHUD(){
+ if(!desktopMode)return;
+ desktopHudActive=true;
+ document.body.classList.add('desktop-hud-ready');
+ V=0;
+ sound();
+ note('HUD فعال شد • آماده رانندگی');
+}
+window.activateDesktopHUD=activateDesktopHUD;
 function resize(){
  let w=innerWidth,h=innerHeight;C.aspect=w/h;C.updateProjectionMatrix();R.setPixelRatio(1)
  let scale=quality===2?min(3840/max(w,h),2160/min(w,h)):quality?min(devicePixelRatio,1.6):.8
@@ -420,6 +435,7 @@ for(let id of ['l','r','b','rev','g','drift','h']){let e=$(id);e.onpointerdown=t
 onblur=()=>{keys={};steer=0;heldWheel=null;turn=slip=0}
 const keyboardMap={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'g',ArrowDown:'rev',KeyA:'l',KeyD:'r',KeyW:'g',KeyS:'rev',KeyE:'b',Space:'drift',KeyH:'h'};
 function handleKeyboard(e,pressed){
+ if(desktopMode&&!desktopHudActive){e.preventDefault();return}
  let id=keyboardMap[e.code]||({a:'l',d:'r',w:'g',s:'rev',e:'b',' ':'drift',h:'h'}[String(e.key).toLowerCase()]);
  if(id){keys[id]=+pressed;e.preventDefault()}
  if(pressed&&e.key==='Escape')closeUI()
@@ -439,7 +455,7 @@ function sound(){
  let src=audio.createBufferSource(),filter=audio.createBiquadFilter(),g=audio.createGain();src.buffer=buf;src.loop=true;filter.type='bandpass';filter.frequency.value=1850;filter.Q.value=3;g.gain.value=0;src.connect(filter).connect(g).connect(audio.destination);src.start();braking=g.gain
  }catch{audio=null}
 }
-addEventListener('pointerdown',sound);addEventListener('keydown',sound)
+addEventListener('pointerdown',sound);addEventListener('keydown',()=>{if(!desktopMode||desktopHudActive)sound()})
 function mix(){
  if(!audio)return
  let on=!(mute||ui||document.hidden||!$('prefs').hidden),set=(param,n)=>param.setTargetAtTime(on?n:0,audio.currentTime,.045)
