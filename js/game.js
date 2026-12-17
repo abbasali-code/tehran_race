@@ -333,8 +333,12 @@ function moveCar(dt){
  let speed=abs(V),response=desired===0?16:12
  turn+=(desired-turn)*(1-Math.exp(-response*dt))
  if(abs(turn)<.002)turn=0
- let push=keys.b||keys.g
+ let push=keys.b||keys.rev||keys.g
  if(keys.b){
+  let force=(26+cfg[5]*10)*dt
+  V=V>0?max(0,V-force):min(0,V+force)
+  reverseHold=0
+ }else if(keys.rev){
   if(V>.01){V=max(0,V-(26+cfg[5]*10)*dt);reverseHold=0}
   else {reverseHold+=dt;if(reverseHold>.22)V=max(-14,V-9*dt)}
  }else{
@@ -412,11 +416,11 @@ k.translate(X,Z);k.rotate(A);k.fillStyle='#d9ff4f';k.strokeStyle='#101a2b';k.lin
 }
 $('big').onclick=e=>{let r=e.target.getBoundingClientRect();goal=snap((e.clientX-r.left)*1500/r.width-790,(e.clientY-r.top)*1125/r.height-562.5);closeUI()}
 function race(){$('finish').hidden=true;closeUI();rank=4;notifyTime=0;raceTime=heat=0;X=350;Z=0;A=camHeading=turn=slip=V=timer=blocked=reverseHold=0;goal=null;lap=1}
-for(let id of ['l','r','b','g','drift','h']){let e=$(id);e.onpointerdown=t=>{e.setPointerCapture(t.pointerId);keys[id]=1};e.onlostpointercapture=e.onpointercancel=e.onpointerup=()=>keys[id]=0}
+for(let id of ['l','r','b','rev','g','drift','h']){let e=$(id);e.onpointerdown=t=>{e.setPointerCapture(t.pointerId);keys[id]=1};e.onlostpointercapture=e.onpointercancel=e.onpointerup=()=>keys[id]=0}
 onblur=()=>{keys={};steer=0;heldWheel=null;turn=slip=0}
-const keyboardMap={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'g',ArrowDown:'b',KeyA:'l',KeyD:'r',KeyW:'g',KeyS:'b',Space:'drift',KeyH:'h'};
+const keyboardMap={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'g',ArrowDown:'rev',KeyA:'l',KeyD:'r',KeyW:'g',KeyS:'rev',KeyE:'b',Space:'drift',KeyH:'h'};
 function handleKeyboard(e,pressed){
- let id=keyboardMap[e.code]||({a:'l',d:'r',w:'g',s:'b',' ':'drift',h:'h'}[String(e.key).toLowerCase()]);
+ let id=keyboardMap[e.code]||({a:'l',d:'r',w:'g',s:'rev',e:'b',' ':'drift',h:'h'}[String(e.key).toLowerCase()]);
  if(id){keys[id]=+pressed;e.preventDefault()}
  if(pressed&&e.key==='Escape')closeUI()
 }
@@ -440,7 +444,7 @@ function mix(){
  if(!audio)return
  let on=!(mute||ui||document.hidden||!$('prefs').hidden),set=(param,n)=>param.setTargetAtTime(on?n:0,audio.currentTime,.045)
  engine.frequency.setTargetAtTime((cfg[0]>=4?70:36)+(abs(V)%17)*4+abs(V)*.62+cfg[1]*9,audio.currentTime,.08)
- set(gain,.021+(keys.g?.025:0));set(horn[1],keys.h?.09:0);set(braking,((V>4&&keys.b)||abs(slip)>.21)?.32:0)
+ set(gain,.021+(keys.g?.025:0));set(horn[1],keys.h?.09:0);set(braking,(abs(V)>4&&keys.b||abs(slip)>.21)?.32:0)
  siren[0].frequency.value=780+210*sin(sim*8);set(siren[1],heat?.045:0)
 }
 document.addEventListener('visibilitychange',()=>{keys={};steer=0;if(audio&&document.hidden)audio.suspend()})
