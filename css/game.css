@@ -56,3 +56,94 @@ footer button:active,#action button:active{background:#e8ff9b;color:black;transf
 #guidance{position:fixed;top:24%;left:2%;direction:rtl;background:#102338ed;padding:9px 14px;border-radius:12px;color:#dcff66}
 #finish{position:fixed;top:30%;left:50%;transform:translateX(-50%);z-index:9;text-align:center;direction:rtl;background:#101d31fa}
 
+
+/* ===== RAHGZR GT • HUD refresh ===== */
+:root{--hud-bg:rgba(7,17,31,.82);--hud-line:rgba(226,244,255,.16);--hud-muted:#a8b8c9;--hud-glow:rgba(217,255,79,.16)}
+#hud{position:fixed;inset:0;pointer-events:none}
+#hud button,#hud canvas{pointer-events:auto}
+.hud-card{background:linear-gradient(145deg,rgba(13,27,45,.91),rgba(4,12,25,.78));border:1px solid var(--hud-line);box-shadow:0 12px 36px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.055);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:18px}
+#navigation-card{position:fixed;top:2.2vh;left:2vw;width:min(290px,27vw);padding:11px;direction:rtl;pointer-events:auto}
+.hud-card-head{display:flex;align-items:center;justify-content:space-between;padding:1px 3px 9px}
+.hud-eyebrow{font:800 12px 'Peyda',Tahoma,sans-serif;color:#f4f8fc;letter-spacing:0}
+.hud-region{font:700 9px Arial,sans-serif;color:#93a6b8;letter-spacing:1.5px}
+.hud-region i{font-style:normal;color:var(--accent);padding:0 3px}
+.map-frame{position:relative;overflow:hidden;border-radius:12px;border:1px solid rgba(255,255,255,.13);background:#071321}
+#mini{display:block;width:100%;height:auto;aspect-ratio:4/3;margin:0;border:0;border-radius:12px;box-shadow:none}
+.map-live-dot{position:absolute;top:9px;right:9px;width:7px;height:7px;border-radius:50%;background:#d9ff4f;box-shadow:0 0 0 4px rgba(217,255,79,.15),0 0 13px #d9ff4f;pointer-events:none}
+#info.hud-location{display:flex;align-items:center;gap:8px;margin:9px 2px 0;padding:1px 2px 0;border:0;background:none;box-shadow:none;color:#c5d2df;font:400 11px 'Peyda',Tahoma,sans-serif;direction:rtl}
+#info.hud-location:before{content:'';flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+#tools{position:fixed;top:2.2vh;right:2vw;max-width:54vw;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px;direction:rtl;line-height:1;pointer-events:auto}
+#tools button{min-height:36px;padding:8px 12px;border-radius:11px;background:rgba(8,19,34,.82);border:1px solid var(--hud-line);color:#e6eef7;font:700 11px 'Peyda',Tahoma,sans-serif;box-shadow:0 5px 16px rgba(0,0,0,.18)}
+#tools button.a{background:var(--accent);border-color:transparent;color:#17220c}
+#tools #free{color:var(--accent)}
+#meter.hud-card{position:fixed;top:13.5vh;right:2vw;left:auto;bottom:auto;transform:none;width:clamp(170px,18vw,235px);padding:12px 15px 10px;text-align:right;letter-spacing:0;border-radius:18px;direction:rtl}
+.meter-head{display:flex;align-items:center;justify-content:space-between}
+.meter-caption{font:700 11px 'Peyda',Tahoma,sans-serif;color:var(--hud-muted)}
+.gear-chip{display:grid;place-items:center;min-width:28px;height:28px;padding:0 7px;border-radius:9px;background:rgba(217,255,79,.13);border:1px solid rgba(217,255,79,.35);color:var(--accent);font:800 14px Arial,sans-serif}
+.meter-reading{display:flex;align-items:baseline;gap:8px;margin:5px 0 4px;direction:ltr;justify-content:flex-end}
+#speed{font:800 clamp(44px,7.2vh,66px)/.98 Arial,sans-serif;letter-spacing:-2px;color:#f5f8fc;display:inline;margin:0;text-shadow:0 3px 18px rgba(0,0,0,.25);font-variant-numeric:tabular-nums}
+.meter-unit{font:700 10px Arial,sans-serif;letter-spacing:1.3px;color:#91a5b8}
+#bar{height:5px;margin:8px 0 9px;border-radius:99px;background:linear-gradient(90deg,#d9ff4f,#7de3a5);box-shadow:0 0 13px rgba(217,255,79,.23);transition:width .12s linear}
+.meter-foot{display:flex;justify-content:space-between;align-items:center;color:#8da0b3;font:700 8px Arial,sans-serif;letter-spacing:1.1px}
+.meter-foot span:first-child{font:700 9px 'Peyda',Tahoma,sans-serif;letter-spacing:0;color:#dce6ef}
+#guidance{position:fixed;top:27vh;left:2vw;max-width:min(300px,34vw);padding:10px 14px;border:1px solid rgba(80,255,208,.26);border-radius:13px;background:rgba(6,23,37,.88);box-shadow:0 8px 28px rgba(0,0,0,.2);color:#7dffd9;font:700 12px 'Peyda',Tahoma,sans-serif;direction:rtl;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#msg{position:fixed;top:15vh;left:50%;transform:translateX(-50%);max-width:min(80vw,460px);padding:9px 17px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(6,17,31,.88);box-shadow:0 8px 28px rgba(0,0,0,.24);color:#f4f7fb;text-align:center;font:700 12px 'Peyda',Tahoma,sans-serif;direction:rtl;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#action{position:fixed;right:2vw;bottom:calc(4vh + min(18vw,22vh) + 18px);display:flex;gap:7px;pointer-events:auto}
+#action button{min-width:65px;padding:8px 12px;border:1px solid var(--hud-line);border-radius:11px;background:rgba(6,19,34,.84);color:#dce8f3;font:700 11px 'Peyda',Tahoma,sans-serif}
+footer{position:fixed;bottom:2.8vh;left:2vw;right:2vw;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;pointer-events:none}
+footer .hud-control-block{display:flex;flex-direction:column;gap:7px;pointer-events:auto}
+.control-caption{padding-inline:3px;color:#91a4b8;font:700 9px 'Peyda',Tahoma,sans-serif;letter-spacing:.2px}
+.steering-buttons,.pedal-buttons{display:flex;align-items:flex-end;gap:8px}
+.steering-buttons button{width:clamp(54px,6.2vw,76px);height:clamp(54px,6.2vw,76px);border-radius:17px;background:linear-gradient(145deg,rgba(21,43,65,.93),rgba(5,16,30,.94));border:1px solid rgba(226,244,255,.2);color:#eff7ff;font:700 25px Arial,sans-serif;box-shadow:0 7px 22px rgba(0,0,0,.22)}
+.pedal-buttons button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:clamp(62px,7vw,86px);height:clamp(67px,8vh,86px);border-radius:17px;background:linear-gradient(145deg,rgba(21,43,65,.96),rgba(5,16,30,.96));border:1px solid rgba(226,244,255,.19);color:#eef5fb;font:800 13px 'Peyda',Tahoma,sans-serif;box-shadow:0 7px 22px rgba(0,0,0,.23)}
+.pedal-buttons button small{display:grid;place-items:center;min-width:22px;height:20px;padding:0 5px;border-radius:6px;background:rgba(255,255,255,.09);color:#b6c5d4;font:700 10px Arial,sans-serif}
+#b{color:#ffd4c7!important;border-color:rgba(255,143,125,.3)!important}
+#rev{color:#d5e5f7!important}
+#g{height:clamp(75px,9vh,94px)!important;background:linear-gradient(150deg,#e1ff72,#9fce28)!important;color:#17220a!important;border-color:rgba(228,255,147,.65)!important;box-shadow:0 8px 24px rgba(183,225,53,.17)}
+#g small{background:rgba(24,38,8,.13);color:#23330d}
+#b:active,#rev:active,#l:active,#r:active,#g:active,#action button:active{transform:translateY(2px) scale(.97);filter:brightness(1.15)}
+#finish{pointer-events:auto}
+@media (orientation:portrait){
+  #navigation-card{top:1.5vh;left:2vw;width:42vw;padding:8px;border-radius:14px}
+  .hud-card-head{padding-bottom:6px}
+  .hud-eyebrow{font-size:10px}
+  .hud-region{font-size:8px}
+  #info.hud-location{font-size:9px;margin-top:6px}
+  #tools{top:1.5vh;right:2vw;max-width:51vw;gap:4px}
+  #tools button{min-height:30px;padding:6px 8px;font-size:9px;border-radius:9px}
+  #meter.hud-card{top:19vh;right:2vw;width:39vw;padding:9px 11px;border-radius:14px}
+  #speed{font-size:clamp(39px,8vh,56px)}
+  .meter-caption{font-size:9px}
+  .meter-foot{font-size:7px}
+  #guidance{top:31vh;left:2vw;max-width:43vw;font-size:10px;padding:8px 10px}
+  #msg{top:39vh;max-width:70vw;font-size:10px}
+  footer{bottom:2vh;left:2vw;right:2vw;gap:8px}
+  footer .hud-control-block{gap:5px}
+  .control-caption{font-size:8px}
+  .steering-buttons,.pedal-buttons{gap:5px}
+  .steering-buttons button{width:12vw;height:12vw;max-width:58px;max-height:58px;border-radius:13px;font-size:21px}
+  .pedal-buttons button{width:13vw;height:14vw;max-width:64px;max-height:69px;border-radius:12px;font-size:10px}
+  #g{height:15vw!important;max-height:74px!important}
+  .pedal-buttons button small{height:16px;min-width:18px;font-size:9px}
+  #action{right:2vw;bottom:calc(2vh + 15vw + 16px);gap:5px}
+  #action button{min-width:52px;padding:6px 8px;font-size:9px}
+}
+@media (max-width:390px) and (orientation:portrait){
+  #navigation-card{width:40vw}
+  #tools{max-width:55vw}
+  #tools button{padding:5px 6px;font-size:8px}
+  #meter.hud-card{top:20vh;width:40vw}
+  .pedal-buttons{gap:3px}
+  .pedal-buttons button{width:12.5vw}
+  .steering-buttons{gap:4px}
+}
+@media (max-height:520px) and (orientation:landscape){
+  #navigation-card{width:clamp(170px,23vw,245px);top:1.5vh}
+  #mini{max-height:21vh;object-fit:cover}
+  #meter.hud-card{top:12vh;width:180px;padding:8px 12px}
+  #speed{font-size:42px}
+  .pedal-buttons button{height:58px}
+  #g{height:64px!important}
+  footer{bottom:2vh}
+  #action{bottom:calc(2vh + 68px)}
+}
